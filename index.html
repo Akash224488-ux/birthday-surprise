@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Happy Birthday 🎀</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Quicksand:wght@300;400;500;600;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;-webkit-tap-highlight-color:transparent}
+
+:root{
+  --hot:#ff1a7e;
+  --p1:#ff5ba7;
+  --p2:#ff8ec7;
+  --p3:#ffbde0;
+  --p4:#ffd6ed;
+  --p5:#fff0f8;
+  --gold:#ffd700;
+  --goldl:#ffe566;
+  --text:#6b1a40;
+  --soft:#b05080;
+  --white:#ffffff;
+}
+
+body{
+  font-family:'Quicksand',sans-serif;
+  background:var(--p5);
+  color:var(--text);
+  user-select:none;-webkit-user-select:none;
+}
+
+/* ═══════════ GLOBAL PARTICLES ═══════════ */
+#particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.par{position:absolute;border-radius:50%;animation:parFloat linear infinite;opacity:0}
+@keyframes parFloat{
+  0%{transform:translateY(110vh) scale(0.5);opacity:0}
+  10%{opacity:0.25}
+  90%{opacity:0.15}
+  100%{transform:translateY(-10vh) scale(1.2);opacity:0}
+}
+
+/* ═══════════ SLIDE SYSTEM ═══════════ */
+.slide{
+  position:fixed;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;
+  padding:32px 24px 110px;
+  opacity:0;pointer-events:none;
+  transform:translateY(60px) scale(0.95);
+  transition:opacity 0.65s cubic-bezier(0.34,1.4,0.64,1),
+             transform 0.65s cubic-bezier(0.34,1.4,0.64,1);
+  overflow:hidden;
+  z-index:10;
+}
+.slide.active{opacity:1;pointer-events:all;transform:translateY(0) scale(1)}
+.slide.exit{
+  opacity:0;transform:translateY(-50px) scale(1.03);
+  transition:opacity 0.4s ease,transform 0.4s ease;
+  pointer-events:none;
+}
+
+/* ═══════════ TAP BUTTON ═══════════ */
+#tapBtn{
+  position:fixed;bottom:32px;left:50%;transform:translateX(-50%);
+  z-index:500;
+  background:linear-gradient(135deg,var(--hot),var(--p1),var(--p2));
+  background-size:200% 200%;
+  animation:btnGrad 3s ease infinite, btnGlow 2s ease-in-out infinite;
+  color:white;border:none;
+  padding:17px 50px;border-radius:50px;
+  font-family:'Quicksand',sans-serif;font-size:1.05rem;font-weight:700;
+  letter-spacing:0.1em;cursor:pointer;
+  box-shadow:0 8px 30px rgba(255,26,126,0.5);
+  white-space:nowrap;transition:transform 0.15s,opacity 0.4s;
+}
+@keyframes btnGrad{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes btnGlow{0%,100%{box-shadow:0 8px 30px rgba(255,26,126,0.5),0 0 0 0 rgba(255,26,126,0.3)}50%{box-shadow:0 8px 30px rgba(255,26,126,0.5),0 0 0 16px rgba(255,26,126,0)}}
+#tapBtn:active{transform:translateX(-50%) scale(0.93)}
+#tapBtn.hidden{opacity:0;pointer-events:none}
+
+/* ═══════════ DOTS ═══════════ */
+#dots{
+  position:fixed;bottom:90px;left:50%;transform:translateX(-50%);
+  display:flex;gap:7px;z-index:500;
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--p3);transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1)}
+.dot.on{background:var(--hot);width:24px;border-radius:4px;box-shadow:0 2px 8px rgba(255,26,126,0.5)}
+
+/* ═══════════ SPARKLE CURSOR ═══════════ */
+.sp{position:fixed;pointer-events:none;z-index:9999;animation:spA 0.7s forwards}
+@keyframes spA{0%{transform:scale(1.2) translateY(0);opacity:1}100%{transform:scale(0) translateY(-32px);opacity:0}}
+
+/* ═══════════ CONFETTI ═══════════ */
+@keyframes cFall{0%{transform:translateY(-20px) rotate(0deg) scale(1);opacity:1}100%{transform:translateY(110vh) rotate(900deg) scale(0.5);opacity:0}}
+
+/* ══════════════════════════════════════
+   SLIDE 0 — GIFT BOX REVEAL
+══════════════════════════════════════ */
+#s0{background:linear-gradient(145deg,#1a0030 0%,#3d0060 30%,#7a0080 60%,#c0006a 100%)}
+.s0-stars{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.s0-star{position:absolute;animation:s0StarTwinkle ease-in-out infinite alternate}
+@keyframes s0StarTwinkle{0%{opacity:0.2;transform:scale(0.8)}100%{opacity:1;transform:scale(1.2)}}
+
+.gift-box{
+  position:relative;display:inline-block;
+  animation:giftFloat 2s ease-in-out infinite alternate;
+  filter:drop-shadow(0 20px 50px rgba(255,26,126,0.6));
+}
+@keyframes giftFloat{0%{transform:translateY(0) rotate(-3deg)}100%{transform:translateY(-22px) rotate(3deg)}}
+
+/* SVG Gift Box */
+.gift-svg{width:clamp(160px,45vw,220px);height:auto}
+
+.s0-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,7vw,3rem);
+  color:white;font-weight:700;
+  text-shadow:0 4px 30px rgba(255,100,180,0.8);
+  margin:20px 0 6px;
+  line-height:1.2;
+}
+.s0-sub{
+  font-family:'Dancing Script',cursive;
+  font-size:clamp(1.1rem,4vw,1.6rem);
+  color:rgba(255,200,230,0.9);
+  margin-bottom:8px;
+}
+.s0-ribbon{display:flex;justify-content:center;gap:8px;font-size:1.4rem;margin-top:8px;animation:ribbonW 1.5s ease-in-out infinite alternate}
+@keyframes ribbonW{0%{gap:8px}100%{gap:16px}}
+
+/* ══════════════════════════════════════
+   SLIDE 1 — PRINCESS HERO
+══════════════════════════════════════ */
+#s1{
+  background:
+    radial-gradient(ellipse at 20% 20%,rgba(255,140,199,0.35) 0%,transparent 50%),
+    radial-gradient(ellipse at 80% 80%,rgba(255,26,126,0.25) 0%,transparent 50%),
+    linear-gradient(160deg,#fff0f8 0%,#ffd6ed 50%,#ffb3d8 100%);
+}
+
+/* Animated crown SVG */
+.crown-wrap{position:relative;margin-bottom:4px}
+.crown-svg{width:clamp(60px,18vw,90px);animation:crownBob 1.5s ease-in-out infinite alternate;filter:drop-shadow(0 6px 20px rgba(255,215,0,0.6))}
+@keyframes crownBob{0%{transform:translateY(0) rotate(-5deg)}100%{transform:translateY(-8px) rotate(5deg)}}
+
+.doll-hero{
+  font-size:clamp(5rem,18vw,8rem);
+  animation:dollHero 2.5s ease-in-out infinite alternate;
+  filter:drop-shadow(0 20px 50px rgba(255,26,126,0.3));
+  position:relative;z-index:1;
+  line-height:1;
+}
+@keyframes dollHero{
+  0%{transform:translateY(0) rotate(-2deg) scale(1)}
+  50%{transform:translateY(-8px) rotate(0deg) scale(1.04)}
+  100%{transform:translateY(-18px) rotate(2deg) scale(1.07)}
+}
+
+/* Glitter text */
+.glitter-text{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.8rem,11vw,5.5rem);
+  font-weight:700;line-height:1;
+  background:linear-gradient(135deg,#c4006e 0%,#ff1a7e 30%,#ff5ba7 50%,#ff1a7e 70%,#c4006e 100%);
+  background-size:200% 200%;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:glitterAnim 3s ease infinite;
+}
+@keyframes glitterAnim{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.glitter-text span{
+  font-style:italic;font-weight:400;font-size:0.65em;display:block;
+  background:linear-gradient(135deg,#ff5ba7,#ff1a7e,#c4006e);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+.s1-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--hot),var(--p1));
+  color:white;font-size:0.72rem;letter-spacing:0.25em;text-transform:uppercase;
+  padding:7px 22px;border-radius:50px;
+  font-weight:700;
+  box-shadow:0 6px 24px rgba(255,26,126,0.45);
+  margin:14px 0;
+}
+.s1-msg{font-size:clamp(0.85rem,2.5vw,1rem);color:var(--soft);max-width:440px;line-height:1.85;font-weight:500;margin:6px 0}
+.hearts-anim{font-size:1.5rem;letter-spacing:4px;animation:heartsSpread 1.2s ease-in-out infinite alternate}
+@keyframes heartsSpread{0%{letter-spacing:4px;opacity:0.85}100%{letter-spacing:14px;opacity:1}}
+
+/* floating petals around hero */
+.petal{position:absolute;font-size:1rem;animation:petalDrift linear infinite;pointer-events:none}
+@keyframes petalDrift{0%{transform:translateY(-20px) rotate(0deg) translateX(0);opacity:0}10%{opacity:0.7}90%{opacity:0.4}100%{transform:translateY(110vh) rotate(540deg) translateX(40px);opacity:0}}
+
+/* ══════════════════════════════════════
+   SLIDE 2 — DOLL WORLD
+══════════════════════════════════════ */
+#s2{
+  background:linear-gradient(135deg,#1a0030 0%,#560080 30%,#c4006e 65%,#ff5ba7 100%);
+  overflow:hidden;
+}
+
+/* starfield */
+.starfield{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.sf-star{position:absolute;background:white;border-radius:50%;animation:sfTwinkle ease-in-out infinite alternate}
+@keyframes sfTwinkle{0%{opacity:0.1;transform:scale(0.5)}100%{opacity:0.9;transform:scale(1)}}
+
+#s2 .sec-tag{
+  background:rgba(255,255,255,0.18);color:white;
+  font-size:0.68rem;letter-spacing:0.3em;text-transform:uppercase;
+  padding:6px 18px;border-radius:50px;font-weight:700;
+  backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.25);
+  margin-bottom:12px;display:inline-block;
+}
+#s2 h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,6.5vw,2.8rem);
+  color:white;font-weight:700;margin-bottom:6px;
+  text-shadow:0 4px 24px rgba(255,26,126,0.5);
+}
+#s2 h2 em{font-style:italic;font-weight:400;color:var(--gold)}
+#s2 .sub{color:rgba(255,210,235,0.88);font-size:0.88rem;margin-bottom:22px;font-weight:500}
+
+.dolls-stage{
+  display:flex;align-items:flex-end;justify-content:center;
+  gap:clamp(10px,3vw,24px);
+  margin:0 0 20px;
+  perspective:800px;
+}
+.di{
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  animation:diFloat 2.5s ease-in-out infinite alternate;
+  cursor:default;
+}
+.di:nth-child(1){animation-delay:0s}
+.di:nth-child(2){animation-delay:0.35s}
+.di:nth-child(3){animation-delay:0.7s;transform-origin:bottom center}
+.di:nth-child(4){animation-delay:1.05s}
+.di:nth-child(5){animation-delay:1.4s}
+@keyframes diFloat{0%{transform:translateY(0) rotate(-2deg)}100%{transform:translateY(-16px) rotate(2deg)}}
+
+.di .di-em{
+  font-size:clamp(2.4rem,7.5vw,4rem);
+  filter:drop-shadow(0 8px 24px rgba(255,26,126,0.4));
+  transition:transform 0.3s;
+}
+.di:hover .di-em{transform:scale(1.2) rotate(5deg)}
+.di .di-lb{
+  background:rgba(255,255,255,0.22);color:white;
+  font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;
+  padding:3px 10px;border-radius:50px;font-weight:700;
+  backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.2);
+}
+.di-center .di-em{font-size:clamp(3rem,10vw,5rem) !important}
+
+.s2-quote{
+  font-family:'Dancing Script',cursive;
+  font-size:clamp(1.1rem,4vw,1.6rem);
+  color:rgba(255,230,245,0.95);
+  max-width:480px;line-height:1.5;
+  text-shadow:0 2px 12px rgba(0,0,0,0.2);
+}
+
+/* ══════════════════════════════════════
+   SLIDE 3 — BIRTHDAY WISHES
+══════════════════════════════════════ */
+#s3{
+  background:
+    radial-gradient(ellipse at top,#ffd6ed 0%,#fff0f8 60%),
+    linear-gradient(180deg,#fff0f8,#ffc4e0);
+  padding-top:24px;padding-bottom:110px;
+  justify-content:flex-start;overflow-y:auto;
+}
+#s3 .sec-tag{
+  display:inline-block;
+  background:linear-gradient(135deg,var(--hot),var(--p1));
+  color:white;font-size:0.68rem;letter-spacing:0.28em;text-transform:uppercase;
+  padding:6px 18px;border-radius:50px;font-weight:700;
+  box-shadow:0 4px 16px rgba(255,26,126,0.35);
+  margin-bottom:10px;margin-top:20px;
+}
+#s3 h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.7rem,6vw,2.6rem);
+  color:var(--text);font-weight:700;margin-bottom:18px;
+}
+#s3 h2 em{color:var(--hot);font-style:italic}
+
+.wish-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:11px;width:100%;max-width:500px;
+}
+.wc{
+  background:white;border-radius:22px;
+  padding:18px 14px 16px;text-align:left;
+  box-shadow:0 4px 24px rgba(255,26,126,0.08),0 1px 4px rgba(255,26,126,0.05);
+  position:relative;overflow:hidden;
+  transition:transform 0.25s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.25s;
+  border:1.5px solid rgba(255,180,220,0.3);
+}
+.wc:active{transform:scale(0.94)}
+.wc::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3.5px;
+  border-radius:22px 22px 0 0;
+}
+.wc:nth-child(1)::before{background:linear-gradient(90deg,#ff1a7e,#ff5ba7)}
+.wc:nth-child(2)::before{background:linear-gradient(90deg,#a020f0,#ff1a7e)}
+.wc:nth-child(3)::before{background:linear-gradient(90deg,#ff5ba7,#ffd700)}
+.wc:nth-child(4)::before{background:linear-gradient(90deg,#00c9a7,#ff5ba7)}
+.wc:nth-child(5)::before{background:linear-gradient(90deg,#ff1a7e,#a020f0)}
+.wc:nth-child(6)::before{background:linear-gradient(90deg,#ffd700,#ff5ba7)}
+
+.wc-icon{font-size:1.8rem;display:block;margin-bottom:8px;animation:wcWiggle 2s ease-in-out infinite}
+@keyframes wcWiggle{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.wc:nth-child(2) .wc-icon{animation-delay:0.3s}
+.wc:nth-child(3) .wc-icon{animation-delay:0.6s}
+.wc:nth-child(4) .wc-icon{animation-delay:0.9s}
+.wc:nth-child(5) .wc-icon{animation-delay:1.2s}
+.wc:nth-child(6) .wc-icon{animation-delay:1.5s}
+.wc h3{font-family:'Playfair Display',serif;font-size:0.92rem;font-weight:700;color:var(--text);margin-bottom:4px}
+.wc p{font-size:0.7rem;line-height:1.65;color:var(--soft);font-weight:500}
+
+/* ══════════════════════════════════════
+   SLIDE 4 — LOVE LETTER
+══════════════════════════════════════ */
+#s4{
+  background:
+    radial-gradient(ellipse at 60% 10%,rgba(255,140,199,0.3) 0%,transparent 50%),
+    linear-gradient(160deg,#ffe0f2 0%,#ffc4e4 50%,#ffaad8 100%);
+}
+
+.envelope-outer{
+  position:relative;width:100%;max-width:500px;
+  background:white;border-radius:28px;
+  padding:clamp(28px,6vw,52px) clamp(24px,5vw,48px);
+  box-shadow:0 20px 70px rgba(255,26,126,0.18),0 2px 8px rgba(255,26,126,0.06);
+  text-align:left;overflow:hidden;
+}
+.envelope-outer::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:6px;
+  background:linear-gradient(90deg,var(--p3),var(--hot),var(--gold),var(--p1),var(--p3));
+  background-size:200% 200%;animation:topRainbow 3s ease infinite;
+}
+@keyframes topRainbow{0%{background-position:0%}100%{background-position:200%}}
+
+/* decorative corner */
+.corner-rose{position:absolute;top:14px;right:16px;font-size:2rem;animation:crSpin 4s ease-in-out infinite}
+@keyframes crSpin{0%,100%{transform:rotate(-10deg) scale(1)}50%{transform:rotate(10deg) scale(1.1)}}
+
+.letter-stamp2{
+  position:absolute;top:16px;right:60px;
+  width:44px;height:54px;
+  border:2px solid var(--p3);border-radius:4px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;background:var(--p5);
+}
+
+.letter-greeting{
+  font-family:'Dancing Script',cursive;
+  font-size:clamp(1.5rem,5vw,2rem);
+  color:var(--hot);margin-bottom:16px;
+}
+.letter-body p{
+  font-size:clamp(0.82rem,2.2vw,0.93rem);
+  line-height:2;color:var(--soft);margin-bottom:12px;font-weight:500;
+}
+.letter-divider{
+  width:50px;height:2px;
+  background:linear-gradient(90deg,var(--p3),var(--hot));
+  margin:18px 0 14px;border-radius:2px;
+}
+.letter-sign2{
+  font-family:'Dancing Script',cursive;
+  font-size:clamp(1.2rem,4vw,1.5rem);color:var(--hot);
+}
+.letter-deco2{font-size:1.1rem;margin-top:10px;letter-spacing:5px}
+
+/* watermark */
+.letter-watermark{
+  position:absolute;bottom:-20px;right:-10px;
+  font-size:8rem;opacity:0.04;
+  pointer-events:none;
+  animation:crSpin 6s ease-in-out infinite;
+}
+
+/* ══════════════════════════════════════
+   SLIDE 5 — BIRTHDAY CAKE
+══════════════════════════════════════ */
+#s5{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(255,180,220,0.4) 0%,transparent 60%),
+    linear-gradient(180deg,#fff0f8 0%,#ffd6ed 60%,#ffb3d8 100%);
+}
+
+/* Animated cake SVG area */
+.cake-wrap{position:relative;display:inline-block}
+.cake-emoji{
+  font-size:clamp(5.5rem,20vw,9.5rem);
+  display:block;
+  animation:cakeWobble 2s ease-in-out infinite;
+  filter:drop-shadow(0 20px 50px rgba(255,26,126,0.3));
+  position:relative;z-index:1;
+}
+@keyframes cakeWobble{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.08) rotate(2deg)}}
+
+/* candles above cake */
+.candles-row{display:flex;justify-content:center;gap:8px;margin-bottom:-8px;position:relative;z-index:2}
+.candle-mini{display:flex;flex-direction:column;align-items:center}
+.flame-mini{
+  width:7px;height:13px;
+  background:radial-gradient(ellipse at 50% 80%,white,#ffe066,#ff9500,#e05000);
+  border-radius:50% 50% 40% 40%;
+  animation:flameMini 0.7s ease-in-out infinite alternate;
+  box-shadow:0 0 8px 3px rgba(255,180,0,0.5);
+}
+@keyframes flameMini{0%{transform:scaleX(1) scaleY(1) rotate(-2deg)}100%{transform:scaleX(0.8) scaleY(1.15) rotate(2deg)}}
+.wick-mini{width:1.5px;height:5px;background:#444}
+.cbody-mini{width:10px;height:20px;border-radius:2px 2px 1px 1px}
+
+.spark-line{display:flex;justify-content:center;gap:8px;font-size:1.5rem;margin:10px 0;animation:sparkLine 1s ease-in-out infinite alternate}
+@keyframes sparkLine{0%{gap:8px;opacity:0.8}100%{gap:16px;opacity:1}}
+
+#s5 h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,7vw,3rem);
+  color:var(--text);font-weight:700;margin:6px 0;
+}
+#s5 h2 em{color:var(--hot);font-style:italic}
+#s5 p{font-size:0.9rem;color:var(--soft);max-width:400px;line-height:1.85;font-weight:500;margin-bottom:12px}
+.balloon-row{font-size:2.2rem;letter-spacing:6px;animation:balloonBob 1.5s ease-in-out infinite alternate}
+@keyframes balloonBob{0%{transform:translateY(0)}100%{transform:translateY(-10px)}}
+
+/* ══════════════════════════════════════
+   SLIDE 6 — GRAND FINALE
+══════════════════════════════════════ */
+#s6{
+  background:linear-gradient(145deg,#1a0030 0%,#560080 25%,#c4006e 55%,#ff5ba7 80%,#ff9ed2 100%);
+  overflow:hidden;
+}
+
+.finale-bg-stars{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+
+/* orbiting ring */
+.orbit-ring{
+  position:relative;
+  width:clamp(180px,52vw,240px);
+  height:clamp(180px,52vw,240px);
+  margin-bottom:16px;
+}
+.orbit-ring::before{
+  content:'';position:absolute;inset:0;border-radius:50%;
+  border:2px solid rgba(255,215,0,0.35);
+  animation:orbitPulse 2s ease-in-out infinite;
+}
+.orbit-ring::after{
+  content:'';position:absolute;inset:-14px;border-radius:50%;
+  border:1.5px solid rgba(255,255,255,0.15);
+  animation:orbitPulse 2.5s 0.5s ease-in-out infinite;
+}
+@keyframes orbitPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.1);opacity:0.4}}
+
+/* orbiting stars around ring */
+.orbit-star{
+  position:absolute;font-size:1rem;
+  animation:orbitSpin linear infinite;
+  transform-origin: calc(clamp(90px,26vw,120px)) 50%;
+}
+@keyframes orbitSpin{0%{transform:rotate(0deg) translateX(0)}100%{transform:rotate(360deg) translateX(0)}}
+
+.finale-doll{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:clamp(4.5rem,14vw,6.5rem);
+  animation:dollHero 2.5s ease-in-out infinite alternate;
+}
+
+#s6 h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,8vw,3.5rem);
+  color:white;font-weight:700;
+  text-shadow:0 4px 30px rgba(255,100,200,0.7);
+  margin-bottom:6px;line-height:1.15;
+}
+#s6 h1 em{font-style:italic;font-weight:400;color:var(--gold)}
+#s6 p{color:rgba(255,220,240,0.88);font-size:0.9rem;max-width:380px;line-height:1.85;font-weight:500;margin-bottom:10px}
+.finale-hearts{font-size:1.5rem;letter-spacing:8px;animation:heartsSpread 1.2s ease-in-out infinite alternate;margin:6px 0}
+
+/* golden text */
+.gold-text{
+  font-family:'Dancing Script',cursive;
+  font-size:clamp(1rem,3.5vw,1.4rem);
+  background:linear-gradient(135deg,var(--gold),var(--goldl),var(--gold));
+  background-size:200%;animation:glitterAnim 2s ease infinite;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin:4px 0 14px;
+}
+
+.restart-btn{
+  background:rgba(255,255,255,0.18);
+  border:2px solid rgba(255,255,255,0.45);
+  color:white;padding:11px 30px;border-radius:50px;
+  font-family:'Quicksand',sans-serif;font-size:0.85rem;font-weight:700;
+  letter-spacing:0.1em;cursor:pointer;
+  backdrop-filter:blur(10px);
+  transition:all 0.25s;margin-top:8px;
+}
+.restart-btn:hover,.restart-btn:active{background:rgba(255,255,255,0.3);transform:scale(0.96)}
+</style>
+</head>
+<body>
+
+<!-- GLOBAL PARTICLES -->
+<div id="particles"></div>
+
+<!-- ════════ SLIDE 0: GIFT BOX ════════ -->
+<div class="slide active" id="s0">
+  <div class="s0-stars" id="s0stars"></div>
+
+  <div class="gift-box">
+    <svg class="gift-svg" viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="boxGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#ff1a7e"/>
+          <stop offset="50%" style="stop-color:#c4006e"/>
+          <stop offset="100%" style="stop-color:#8b0050"/>
+        </linearGradient>
+        <linearGradient id="lidGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#ff5ba7"/>
+          <stop offset="100%" style="stop-color:#ff1a7e"/>
+        </linearGradient>
+        <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" style="stop-color:#ffd700"/>
+          <stop offset="100%" style="stop-color:#ffb300"/>
+        </linearGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feComposite in="SourceGraphic" in2="blur" operator="over"/></filter>
+      </defs>
+      <!-- Box body -->
+      <rect x="20" y="90" width="160" height="110" rx="8" fill="url(#boxGrad)"/>
+      <!-- Box sheen -->
+      <rect x="20" y="90" width="50" height="110" rx="8" fill="rgba(255,255,255,0.06)"/>
+      <!-- Lid -->
+      <rect x="10" y="70" width="180" height="30" rx="6" fill="url(#lidGrad)"/>
+      <!-- Vertical ribbon on box -->
+      <rect x="89" y="90" width="22" height="110" fill="url(#ribbonGrad)" opacity="0.9"/>
+      <!-- Horizontal ribbon on lid -->
+      <rect x="10" y="78" width="180" height="14" fill="url(#ribbonGrad)" opacity="0.9"/>
+      <!-- Big bow left loop -->
+      <ellipse cx="78" cy="55" rx="30" ry="18" fill="url(#ribbonGrad)" transform="rotate(-20 78 55)" filter="url(#glow)"/>
+      <ellipse cx="78" cy="55" rx="22" ry="12" fill="#ffcc00" transform="rotate(-20 78 55)"/>
+      <!-- Big bow right loop -->
+      <ellipse cx="122" cy="55" rx="30" ry="18" fill="url(#ribbonGrad)" transform="rotate(20 122 55)" filter="url(#glow)"/>
+      <ellipse cx="122" cy="55" rx="22" ry="12" fill="#ffcc00" transform="rotate(20 122 55)"/>
+      <!-- Bow knot -->
+      <circle cx="100" cy="62" r="14" fill="#ffd700"/>
+      <circle cx="100" cy="62" r="9" fill="#ffed4a"/>
+      <!-- Stars on box -->
+      <text x="40" y="135" font-size="18" fill="rgba(255,255,255,0.2)">✦</text>
+      <text x="130" y="160" font-size="14" fill="rgba(255,255,255,0.15)">✦</text>
+      <text x="55" y="175" font-size="10" fill="rgba(255,255,255,0.12)">✦</text>
+      <!-- Shine on lid -->
+      <rect x="20" y="70" width="60" height="30" rx="6" fill="rgba(255,255,255,0.08)"/>
+    </svg>
+  </div>
+
+  <div class="s0-title">🎀 You've received<br>a birthday surprise!</div>
+  <div class="s0-sub">Something magical is waiting for you...</div>
+  <div class="s0-ribbon">✨ 🎀 💖 🎀 ✨</div>
+</div>
+
+<!-- ════════ SLIDE 1: PRINCESS HERO ════════ -->
+<div class="slide" id="s1">
+  <!-- floating petals - added by JS -->
+  <div class="crown-wrap">
+    <svg class="crown-svg" viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="crownG" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#ffd700"/>
+          <stop offset="50%" style="stop-color:#ffed4a"/>
+          <stop offset="100%" style="stop-color:#ffb300"/>
+        </linearGradient>
+      </defs>
+      <polygon points="10,55 10,20 30,38 60,5 90,38 110,20 110,55" fill="url(#crownG)"/>
+      <polygon points="10,55 10,20 30,38 60,5 90,38 110,20 110,55" fill="rgba(255,255,255,0.1)"/>
+      <circle cx="60" cy="8" r="5" fill="#ff1a7e"/>
+      <circle cx="30" cy="40" r="4" fill="#ff5ba7"/>
+      <circle cx="90" cy="40" r="4" fill="#ff5ba7"/>
+      <circle cx="10" cy="22" r="3.5" fill="#ffd700"/>
+      <circle cx="110" cy="22" r="3.5" fill="#ffd700"/>
+      <!-- jewels -->
+      <circle cx="60" cy="8" r="3" fill="#fff"/>
+      <circle cx="30" cy="40" r="2.5" fill="#ffe0f2"/>
+      <circle cx="90" cy="40" r="2.5" fill="#ffe0f2"/>
+    </svg>
+  </div>
+
+  <div class="doll-hero">👸</div>
+  <div class="s1-badge">🎀 Today is Your Day 🎀</div>
+  <h1 class="glitter-text">Happy Birthday!<span>My Dearest Friend ✨</span></h1>
+  <p class="s1-msg">You are magical, radiant & one of a kind — like a princess who lights up every room she enters. 💖</p>
+  <div class="hearts-anim">💗 💕 💗 💕 💗</div>
+</div>
+
+<!-- ════════ SLIDE 2: DOLL WORLD ════════ -->
+<div class="slide" id="s2">
+  <div class="starfield" id="starfield"></div>
+  <div class="sec-tag">✨ Just Like You ✨</div>
+  <h2>You are every kind<br>of <em>beautiful</em></h2>
+  <p class="sub">Stunning, glowing, magical in every way 🌸</p>
+  <div class="dolls-stage">
+    <div class="di"><div class="di-em">🧚</div><div class="di-lb">Fairy</div></div>
+    <div class="di"><div class="di-em">🌸</div><div class="di-lb">Bloom</div></div>
+    <div class="di di-center"><div class="di-em">👸</div><div class="di-lb">Princess</div></div>
+    <div class="di"><div class="di-em">💎</div><div class="di-lb">Precious</div></div>
+    <div class="di"><div class="di-em">🦋</div><div class="di-lb">Free Soul</div></div>
+  </div>
+  <p class="s2-quote">"Like a doll crafted from stardust, moonlight & pure kindness — that is you." 💫</p>
+</div>
+
+<!-- ════════ SLIDE 3: WISHES ════════ -->
+<div class="slide" id="s3">
+  <span class="sec-tag">🎁 Your Friend</span>
+  <h2>My wishes <em>for you</em></h2>
+  <div class="wish-grid">
+    <div class="wc"><span class="wc-icon">💖</span><h3>A Heart Like Yours</h3><p>May your heart always overflow with warmth & love every day.</p></div>
+    <div class="wc"><span class="wc-icon">✨</span><h3>Sparkling Joy</h3><p>May every morning bring you a magical reason to smile.</p></div>
+    <div class="wc"><span class="wc-icon">👑</span><h3>Your Crown</h3><p>Never stop wearing your invisible crown, you are royalty!</p></div>
+    <div class="wc"><span class="wc-icon">🦋</span><h3>New Adventures</h3><p>May this year carry you to breathtaking new places.</p></div>
+    <div class="wc"><span class="wc-icon">🌸</span><h3>Bloom Always</h3><p>Grow more radiant & beautiful with every passing year.</p></div>
+    <div class="wc"><span class="wc-icon">🌈</span><h3>Colorful Days</h3><p>May your year be painted with vivid, unforgettable moments.</p></div>
+  </div>
+</div>
+
+<!-- ════════ SLIDE 4: LETTER ════════ -->
+<div class="slide" id="s4">
+  <div class="envelope-outer">
+    <div class="letter-stamp2">💌</div>
+    <div class="corner-rose">🌹</div>
+    <div class="letter-greeting">Dear Friend,</div>
+    <div class="letter-body">
+      <p>Today isn't just another birthday — it's the celebration of someone truly extraordinary who makes the world a warmer, brighter place simply by being in it.</p>
+      <p>I hope today feels like stepping into your favourite fairy tale. May you be spoiled, adored & reminded just how deeply special you are to everyone who knows you. 💗</p>
+      <p>Here's to you, to this beautiful year, and to every wonderful dream heading your way!</p>
+    </div>
+    <div class="letter-divider"></div>
+    <div class="letter-sign2">With all my love, always. 🎀</div>
+    <div class="letter-deco2">💕 🌸 ✨ 🎀 💖 🌷 💫</div>
+    <div class="letter-watermark">🌸</div>
+  </div>
+</div>
+
+<!-- ════════ SLIDE 5: CAKE ════════ -->
+<div class="slide" id="s5">
+  <div class="candles-row" id="candleRow"></div>
+  <div class="cake-wrap">
+    <div class="cake-emoji">🎂</div>
+  </div>
+  <div class="spark-line">✨ 🌟 💫 ⭐ 🌟 ✨</div>
+  <h2>Make a wish,<br><em>gorgeous!</em></h2>
+  <p>Close your eyes, take a deep breath & wish for every beautiful thing your heart desires — you deserve all of it! 🎀</p>
+  <div class="balloon-row">🎈 🎉 🎊 🎁 🎊 🎉 🎈</div>
+</div>
+
+<!-- ════════ SLIDE 6: FINALE ════════ -->
+<div class="slide" id="s6">
+  <div class="finale-bg-stars" id="finalStars"></div>
+
+  <div class="orbit-ring" id="orbitRing">
+    <div class="finale-doll">👸</div>
+  </div>
+
+  <h1>Happy Birthday,<br><em> Moumita 🎀</em></h1>
+  <div class="gold-text">You are beyond words ✨</div>
+  <p>You are cherished, celebrated & adored today and every single day. Never forget how magical, beautiful & rare you truly are. 💗</p>
+  <div class="finale-hearts">💕 🎀 💕 🎀 💕</div>
+  <button class="restart-btn" onclick="restart()">🔄 Play Again</button>
+</div>
+
+<!-- TAP BUTTON -->
+<button id="tapBtn" onclick="nextSlide()">✨ Tap to Open ✨</button>
+
+<!-- DOTS -->
+<div id="dots"></div>
+
+<script>
+// ═══════ CONFIG ═══════
+const TOTAL = 7;
+let cur = 0;
+const LABELS = [
+  '✨ Tap to Open ✨',
+  '💖 Next ➜',
+  '🌸 Next ➜',
+  '🎁 Next ➜',
+  '💌 Next ➜',
+  '🎂 Next ➜',
+  '🎀 Finale ➜'
+];
+
+// ═══════ DOTS ═══════
+const dotsEl = document.getElementById('dots');
+dotsEl.style.cssText='position:fixed;bottom:90px;left:50%;transform:translateX(-50%);display:flex;gap:7px;z-index:500';
+for(let i=0;i<TOTAL;i++){
+  const d=document.createElement('div');d.className='dot'+(i===0?' on':'');dotsEl.appendChild(d);
+}
+function updateDots(){document.querySelectorAll('.dot').forEach((d,i)=>d.className='dot'+(i===cur?' on':''))}
+
+// ═══════ SLIDE CHANGE ═══════
+const tapBtn=document.getElementById('tapBtn');
+function nextSlide(){
+  if(cur>=TOTAL-1)return;
+  const old=document.getElementById('s'+cur);
+  const next=document.getElementById('s'+(cur+1));
+  old.classList.add('exit');
+  old.classList.remove('active');
+  setTimeout(()=>old.classList.remove('exit'),450);
+  next.classList.add('active');
+  cur++;
+  updateDots();
+  tapBtn.textContent=LABELS[cur]||'🎀';
+  if(cur===TOTAL-1){launchConfetti();setTimeout(()=>tapBtn.classList.add('hidden'),600)}
+}
+function restart(){
+  document.querySelectorAll('.slide').forEach(s=>s.classList.remove('active','exit'));
+  cur=0;document.getElementById('s0').classList.add('active');
+  updateDots();tapBtn.textContent=LABELS[0];tapBtn.classList.remove('hidden');
+}
+
+// ═══════ GLOBAL PARTICLES ═══════
+const pEl=document.getElementById('particles');
+const pc=['rgba(255,110,180,1)','rgba(255,45,142,1)','rgba(255,158,210,1)','rgba(255,196,228,1)','rgba(255,215,0,0.8)'];
+for(let i=0;i<20;i++){
+  const b=document.createElement('div');b.className='par';
+  const sz=8+Math.random()*40;
+  b.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;background:${pc[Math.floor(Math.random()*pc.length)]};animation-duration:${10+Math.random()*14}s;animation-delay:${Math.random()*12}s;border-radius:50%`;
+  pEl.appendChild(b);
+}
+
+// ═══════ S0 STARS ═══════
+const s0stars=document.getElementById('s0stars');
+const starEm=['✨','🌸','💖','🎀','💫','⭐','🌟','🦋','💕'];
+for(let i=0;i<22;i++){
+  const s=document.createElement('div');
+  s.style.cssText=`position:absolute;left:${Math.random()*100}%;top:${Math.random()*100}%;font-size:${0.7+Math.random()*1.1}rem;animation:s0StarTwinkle ${1.5+Math.random()*2}s ${Math.random()*2}s ease-in-out infinite alternate;pointer-events:none`;
+  s.textContent=starEm[Math.floor(Math.random()*starEm.length)];
+  s0stars.appendChild(s);
+}
+
+// ═══════ S1 PETALS ═══════
+const s1=document.getElementById('s1');
+const petalEm=['🌸','💮','🌺','🌷','💐'];
+for(let i=0;i<14;i++){
+  const p=document.createElement('div');p.className='petal';
+  p.textContent=petalEm[Math.floor(Math.random()*petalEm.length)];
+  p.style.cssText=`left:${Math.random()*100}%;font-size:${0.7+Math.random()*1}rem;animation-duration:${7+Math.random()*9}s;animation-delay:${Math.random()*8}s`;
+  s1.appendChild(p);
+}
+
+// ═══════ STARFIELD S2 ═══════
+const sf=document.getElementById('starfield');
+for(let i=0;i<60;i++){
+  const s=document.createElement('div');s.className='sf-star';
+  const sz=1+Math.random()*3;
+  s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-duration:${1+Math.random()*2}s;animation-delay:${Math.random()*2}s`;
+  sf.appendChild(s);
+}
+
+// ═══════ CANDLES ═══════
+const cr=document.getElementById('candleRow');
+const candleColors=['#ff8ec7','#ffd6ed','#ffb3d8','#ff5ba7','#ffc4e0','#ff9ed2','#ffaad8'];
+for(let i=0;i<7;i++){
+  const h=24+Math.random()*20;
+  cr.innerHTML+=`<div class="candle-mini"><div class="flame-mini" style="animation-delay:${i*0.13}s"></div><div class="wick-mini"></div><div class="cbody-mini" style="height:${h}px;background:linear-gradient(180deg,${candleColors[i]},${candleColors[i]}88)"></div></div>`;
+}
+
+// ═══════ FINALE STARS ═══════
+const fs=document.getElementById('finalStars');
+for(let i=0;i<40;i++){
+  const s=document.createElement('div');
+  s.style.cssText=`position:absolute;left:${Math.random()*100}%;top:${Math.random()*100}%;font-size:${0.6+Math.random()*1.2}rem;animation:s0StarTwinkle ${1+Math.random()*2}s ${Math.random()*2}s ease-in-out infinite alternate;pointer-events:none`;
+  s.textContent=['✨','⭐','🌟','💫','💎'][Math.floor(Math.random()*5)];
+  fs.appendChild(s);
+}
+
+// ═══════ ORBIT STARS ═══════
+const orb=document.getElementById('orbitRing');
+const orbEm=['✨','💖','🌸','💫','🎀','⭐'];
+for(let i=0;i<6;i++){
+  const os=document.createElement('div');os.className='orbit-star';
+  os.textContent=orbEm[i];
+  const rad=Math.min(window.innerWidth*0.26,120);
+  os.style.cssText=`top:50%;left:50%;margin-top:-12px;margin-left:-12px;transform-origin:${rad}px 0;animation-duration:${5+i*1.5}s;animation-delay:${i*0.8}s`;
+  orb.appendChild(os);
+}
+
+// ═══════ CONFETTI ═══════
+function launchConfetti(){
+  const em=['🎀','💖','✨','🌸','💕','🦋','💫','🌟','🎉','🎊','💎','👑','🌺'];
+  for(let i=0;i<90;i++){
+    setTimeout(()=>{
+      const c=document.createElement('div');
+      c.style.cssText=`position:fixed;left:${Math.random()*100}vw;top:-20px;font-size:${0.9+Math.random()*1.6}rem;z-index:9998;pointer-events:none;animation:cFall ${1.2+Math.random()*2}s linear forwards`;
+      c.textContent=em[Math.floor(Math.random()*em.length)];
+      document.body.appendChild(c);setTimeout(()=>c.remove(),3500);
+    },i*45);
+  }
+}
+
+// ═══════ SPARKLE CURSOR ═══════
+const spEm=['✨','💖','🌸','💕','⭐','💫','🎀'];
+function makeSparkle(x,y){
+  if(Math.random()>0.65){
+    const s=document.createElement('div');s.className='sp';
+    s.textContent=spEm[Math.floor(Math.random()*spEm.length)];
+    s.style.cssText=`left:${x-10}px;top:${y-10}px;font-size:${0.8+Math.random()*0.8}rem`;
+    document.body.appendChild(s);setTimeout(()=>s.remove(),700);
+  }
+}
+document.addEventListener('mousemove',e=>makeSparkle(e.clientX,e.clientY));
+document.addEventListener('touchmove',e=>makeSparkle(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+</script>
+</body>
+</html>
